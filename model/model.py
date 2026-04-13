@@ -25,6 +25,8 @@ class ModelType(Enum):
 class ModelConfig(BaseModel):
     model_type: ModelType = ModelType.UNet
     learning_rate: float = 1e-4
+    block_out_channels: tuple[int, ...] = (32, 64, 128)
+    layers_per_block: int = 1
 
 
 class _Timing(BaseModel):
@@ -56,13 +58,14 @@ class FlowMatchingDiffusionModel(L.LightningModule):
 
         self._times = _Timing(batch_start_timestamp=0.0)
 
-    @staticmethod
-    def _make_model(model_type: ModelType) -> nn.Module:
+    def _make_model(self, model_type: ModelType) -> nn.Module:
         if model_type == ModelType.UNet:
             return diffusers.UNet2DModel(
                 in_channels=1,
                 out_channels=1,
                 sample_size=32,
+                block_out_channels=self._config.block_out_channels,
+                layers_per_block=self._config.layers_per_block,
             )
         elif model_type == ModelType.DiT:
             return diffusers.DiTTransformer2DModel(

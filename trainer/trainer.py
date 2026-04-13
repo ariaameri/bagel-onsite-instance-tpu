@@ -10,7 +10,6 @@ from lightning.pytorch.loggers import TensorBoardLogger
 
 from dataloader import DataLoader
 from model import FlowMatchingDiffusionModel
-from otel import OTELCallback, setup_otel
 from .config import Config, TrainerConfig
 
 _logger = logging.getLogger(__name__)
@@ -56,15 +55,15 @@ class Trainer:
             # every_n_train_steps=5000, # currently every epoch is about 900 iterations, keeping it at that, and not as requested
         )
 
-        otel_tracer, otel_meter = setup_otel()
-        otel_callback = OTELCallback(tracer=otel_tracer, meter=otel_meter)
+        # otel_tracer, otel_meter = setup_otel()
+        # otel_callback = OTELCallback(tracer=otel_tracer, meter=otel_meter)
 
         # trainer
         self._trainer = L.Trainer(
             accelerator=device_str,
             devices=1,
             logger=logger,
-            callbacks=[checkpoint_callback, otel_callback],
+            callbacks=[checkpoint_callback],
             min_epochs=0,
             max_epochs=self._config.trainer.epochs,
             precision=self._config.trainer.precision,

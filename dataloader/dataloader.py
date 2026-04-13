@@ -91,19 +91,19 @@ class DataLoader(L.LightningDataModule):
         return torch.utils.data.DataLoader(
             dataset=self._train_dateset,
             batch_size=self._config.batch_size,
-            num_workers=self._config.batch_size,
+            num_workers=self._config.num_workers,
         )
 
     def val_dataloader(self) -> torch.utils.data.DataLoader:
         return torch.utils.data.DataLoader(
             dataset=self._val_dataset,
             batch_size=self._config.batch_size,
-            num_workers=self._config.batch_size,
+            num_workers=self._config.num_workers,
         )
 
     def test_dataloader(self) -> torch.utils.data.DataLoader:
         return torch.utils.data.DataLoader(
             dataset=self._test_dataset,
             batch_size=self._config.batch_size,
-            num_workers=self._config.batch_size,
+            num_workers=self._config.num_workers,
         )
